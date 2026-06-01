@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2d5a1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DÉR Juice">
+<meta name="description" content="100% natúr és környezetbarát gyümölcslé">
+<link rel="manifest" href="data:application/json,{%22name%22:%22D%C3%89R%20Juice%22,%22short_name%22:%22D%C3%89R%20Juice%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%232d5a1b%22,%22theme_color%22:%22%232d5a1b%22}">
+<title>DÉR Juice – 100% natúr gyümölcslé</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#2d5a1b;
+  --green-mid:#3d7a25;
+  --green-light:#e8f5e1;
+  --accent:#f4a024;
+  --accent-dark:#d4820a;
+  --text:#1a1a1a;
+  --muted:#666;
+  --white:#fff;
+  --light:#f7f9f4;
+  --border:#e2ead9;
+  --red:#e74c3c;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Open Sans',sans-serif;background:var(--light);color:var(--text);display:flex;flex-direction:column;max-width:430px;margin:0 auto;position:relative;box-shadow:0 0 40px rgba(0,0,0,.15)}
+
+/* INSTALL BANNER */
+.install-banner{background:var(--green);color:var(--white);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.install-banner p{font-size:.78rem;line-height:1.4}
+.install-banner p strong{display:block;font-size:.85rem}
+.btn-install{background:var(--accent);color:var(--white);border:none;padding:7px 14px;border-radius:6px;font-size:.78rem;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.btn-dismiss{background:none;border:none;color:rgba(255,255,255,.6);font-size:1.2rem;cursor:pointer;padding:0 4px}
+
+/* STATUS BAR */
+.status-bar{background:var(--green);padding:6px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.status-time{color:var(--white);font-size:.8rem;font-weight:700}
+.status-icons{color:var(--white);font-size:.75rem;display:flex;gap:6px;align-items:center}
+
+/* HEADER */
+.app-header{background:var(--green);padding:12px 16px 14px;flex-shrink:0}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--white);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.logo-text{color:var(--white)}
+.logo-text strong{display:block;font-size:1rem;font-weight:800}
+.logo-text span{font-size:.7rem;opacity:.8}
+.header-actions{display:flex;gap:10px;align-items:center}
+.icon-btn{background:rgba(255,255,255,.15);border:none;color:var(--white);width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;position:relative}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:var(--white);font-size:.6rem;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* SEARCH */
+.search-bar{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.search-bar input{background:none;border:none;outline:none;color:var(--white);font-size:.85rem;font-family:inherit;width:100%}
+.search-bar input::placeholder{color:rgba(255,255,255,.6)}
+.search-icon{color:rgba(255,255,255,.7);font-size:.9rem}
+
+/* SCROLL AREA */
+.scroll-area{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scroll-area::-webkit-scrollbar{display:none}
+
+/* HERO BANNER */
+.hero-banner{background:linear-gradient(135deg,var(--green) 0%,var(--green-mid) 100%);padding:20px 16px;color:var(--white);position:relative;overflow:hidden}
+.hero-banner::after{content:'🍎';position:absolute;right:-10px;top:-10px;font-size:6rem;opacity:.1}
+.hero-tag{background:var(--accent);color:var(--white);font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:10px}
+.hero-title{font-size:1.3rem;font-weight:800;line-height:1.2;margin-bottom:6px}
+.hero-sub{font-size:.82rem;opacity:.88;margin-bottom:14px;line-height:1.5}
+.btn-hero{background:var(--accent);color:var(--white);border:none;padding:9px 20px;border-radius:8px;font-size:.85rem;font-weight:700;font-family:inherit;cursor:pointer}
+
+/* PROMO CHIPS */
+.promo-chips{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+.promo-chips::-webkit-scrollbar{display:none}
+.chip{background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.75rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:all .15s;color:var(--muted)}
+.chip.active{background:var(--green);border-color:var(--green);color:var(--white)}
+
+/* SECTION */
+.section{padding:0 16px 20px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-title{font-size:.95rem;font-weight:800;color:var(--text)}
+.section-link{font-size:.78rem;color:var(--green);font-weight:600}
+
+/* PROMO CARD */
+.promo-card{background:linear-gradient(135deg,#fff8e8,#fff3d4);border:1.5px solid #ffd88a;border-radius:12px;padding:14px 16px;margin:0 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.promo-card-text h3{font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:4px}
+.promo-card-text p{font-size:.78rem;color:var(--muted);line-height:1.4}
+.promo-badge-big{background:var(--accent);color:var(--white);font-size:1.1rem;font-weight:800;padding:10px 14px;border-radius:10px;white-space:nowrap}
+
+/* PRODUCT GRID */
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.product-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.07);cursor:pointer;transition:transform .15s}
+.product-card:active{transform:scale(.97)}
+.product-img{width:100%;aspect-ratio:1;object-fit:cover;background:#f0f4ec}
+.product-img-placeholder{width:100%;aspect-ratio:1;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.product-info{padding:10px}
+.product-name{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3}
+.product-price-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.product-price{font-size:.85rem;font-weight:800;color:var(--green)}
+.product-old-price{font-size:.72rem;color:var(--muted);text-decoration:line-through}
+.sale-tag{background:var(--red);color:var(--white);font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:4px}
+.btn-add{background:var(--green);color:var(--white);border:none;width:28px;height:28px;border-radius:7px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* HORIZONTAL SCROLL */
+.h-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.h-scroll::-webkit-scrollbar{display:none}
+.product-card-h{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.07);min-width:140px;cursor:pointer}
+.product-card-h .product-img{height:110px;width:100%;object-fit:cover}
+.product-card-h .product-info{padding:8px}
+
+/* BOTTOM NAV */
+.bottom-nav{background:var(--white);border-top:1px solid var(--border);display:flex;flex-shrink:0;safe-area-inset-bottom:env(safe-area-inset-bottom)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;cursor:pointer;transition:color .15s;color:var(--muted);font-size:.62rem;font-weight:600}
+.nav-item.active{color:var(--green)}
+.nav-icon{font-size:1.2rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:var(--white);padding:10px 20px;border-radius:20px;font-size:.82rem;font-weight:600;opacity:0;transition:all .3s;z-index:999;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:none;align-items:flex-end}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:20px 20px 0 0;padding:20px;width:100%;max-height:80vh;overflow-y:auto}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px}
+.modal-img{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:14px}
+.modal-name{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+.modal-desc{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.modal-price-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.modal-price{font-size:1.3rem;font-weight:800;color:var(--green)}
+.modal-old{font-size:.9rem;color:var(--muted);text-decoration:line-through}
+.modal-sale{background:var(--red);color:var(--white);font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:6px}
+.btn-modal-add{background:var(--green);color:var(--white);border:none;width:100%;padding:13px;border-radius:10px;font-size:.95rem;font-weight:700;font-family:inherit;cursor:pointer}
+.btn-modal-close{position:absolute;top:16px;right:16px;background:var(--border);border:none;width:30px;height:30px;border-radius:50%;font-size:1rem;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- INSTALL BANNER -->
+<div class="install-banner" id="installBanner">
+  <div style="font-size:1.6rem">📲</div>
+  <p><strong>Telepítsd az appot!</strong>Gyorsabb rendelés, akciók elsőként</p>
+  <button class="btn-install" onclick="installApp()">Telepítés</button>
+  <button class="btn-dismiss" onclick="document.getElementById('installBanner').style.display='none'">✕</button>
+</div>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <span class="status-time" id="clock">11:42</span>
+  <div class="status-icons"><span>📶</span><span>🔋</span></div>
+</div>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="header-top">
+    <div class="logo-wrap">
+      <div class="logo-icon">🍎</div>
+      <div class="logo-text">
+        <strong>DÉR Juice</strong>
+        <span>100% natúr gyümölcslé</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn">🔔</button>
+      <button class="icon-btn" onclick="showToast('Kosár megnyitva')">🛒<span class="cart-badge" id="cartBadge">0</span></button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Keresés a termékek között...">
+  </div>
+</div>
+
+<!-- SCROLL AREA -->
+<div class="scroll-area">
+
+  <!-- HERO -->
+  <div class="hero-banner">
+    <div class="hero-tag">🌿 Aktuális ajánlat</div>
+    <div class="hero-title">15% kedvezmény<br>Family termékekre!</div>
+    <div class="hero-sub">Derecskei almából préselt,<br>100% natúr gyümölcslevek</div>
+    <button class="btn-hero" onclick="showToast('Megnyitva: Akciók')">Megnézem →</button>
+  </div>
+
+  <!-- PROMO CHIPS -->
+  <div class="promo-chips">
+    <div class="chip active">Összes</div>
+    <div class="chip">DÉR Juice</div>
+    <div class="chip">Family</div>
+    <div class="chip">Csomagok</div>
+    <div class="chip">Akciók 🔥</div>
+    <div class="chip">Derecskei</div>
+  </div>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-card">
+    <div class="promo-card-text">
+      <h3>Ízkavalkád csomag</h3>
+      <p>12 × 0,75l – akciós áron,<br>korlátozott ideig!</p>
+    </div>
+    <div class="promo-badge-big">15%<br><span style="font-size:.7rem;font-weight:400">kedv.</span></div>
+  </div>
+
+  <!-- AJÁNLOTT TERMÉKEK -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">⭐ Legnépszerűbb</span>
+      <span class="section-link">Összes →</span>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card" onclick="openModal('almale')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/06/derjuice_alma_2-330x330.jpg" alt="Almalé" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">🍎</div>
+        <div class="product-info">
+          <div class="product-name">DÉR Juice 100% almalé</div>
+          <div class="product-price-row">
+            <div>
+              <div class="product-price">799 Ft</div>
+              <div style="display:flex;gap:4px;align-items:center"><span class="sale-tag">Akció</span></div>
+            </div>
+            <button class="btn-add" onclick="event.stopPropagation();addToCart('DÉR Juice 100% almalé')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openModal('narancs')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/05/16-330x330.jpg" alt="Narancslé" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">🍊</div>
+        <div class="product-info">
+          <div class="product-name">DÉR Juice narancslé almával</div>
+          <div class="product-price-row">
+            <div><div class="product-price">799 Ft</div></div>
+            <button class="btn-add" onclick="event.stopPropagation();addToCart('Narancslé almával')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openModal('cekla')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/05/der_juice_cekla_2-330x330.jpg" alt="Cékla" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">🫒</div>
+        <div class="product-info">
+          <div class="product-name">DÉR Juice cékla almával</div>
+          <div class="product-price-row">
+            <div>
+              <div class="product-price">850 Ft</div>
+              <span class="sale-tag">Akció</span>
+            </div>
+            <button class="btn-add" onclick="event.stopPropagation();addToCart('Cékla almával')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openModal('gyombер')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/06/DER-Juice-28-330x330.jpg" alt="Gyömbér" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">🌿</div>
+        <div class="product-info">
+          <div class="product-name">DÉR Juice almalé gyömbérrel</div>
+          <div class="product-price-row">
+            <div>
+              <div class="product-price">799 Ft</div>
+              <span class="sale-tag">Akció</span>
+            </div>
+            <button class="btn-add" onclick="event.stopPropagation();addToCart('Almalé gyömbérrel')">+</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CSOMAGOK -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">📦 Csomagajánlatok</span>
+      <span class="section-link">Összes →</span>
+    </div>
+    <div class="h-scroll">
+
+      <div class="product-card-h" onclick="openModal('izkavalkad')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/06/izkavalkad-330x330.jpg" alt="Ízkavalkád" onerror="this.style.display='none'">
+        <div class="product-info">
+          <div class="product-name">"Ízkavalkád" csomag</div>
+          <div class="product-price-row">
+            <div>
+              <div class="product-price">12 138 Ft</div>
+              <div class="product-old-price">14 280 Ft</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card-h" onclick="openModal('vitamin')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/06/vitamin-330x330.jpg" alt="Vitamin" onerror="this.style.display='none'">
+        <div class="product-info">
+          <div class="product-name">"Vitamin" csomag</div>
+          <div class="product-price-row">
+            <div>
+              <div class="product-price">12 138 Ft</div>
+              <div class="product-old-price">14 280 Ft</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card-h" onclick="openModal('vitalitas')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/06/vitalitas-330x330.jpg" alt="Vitalitás" onerror="this.style.display='none'">
+        <div class="product-info">
+          <div class="product-name">"Vitalitás" csomag</div>
+          <div class="product-price-row">
+            <div><div class="product-price">11 850 Ft</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FAMILY SOR -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">👨‍👩‍👧 Family sorozat – 15% kedv.</span>
+      <span class="section-link">Összes →</span>
+    </div>
+    <div class="h-scroll">
+
+      <div class="product-card-h" onclick="openModal('family-alma')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/05/der_juice_family_alma-330x330.jpg" alt="Family almalé">
+        <div class="product-info">
+          <div class="product-name">Family 100% almalé</div>
+          <div class="product-price-row">
+            <div><div class="product-price">3 655 Ft-tól</div><span class="sale-tag">-15%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card-h" onclick="openModal('family-narancs')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/05/der_juice_family_narancs-330x330.jpg" alt="Family narancslé">
+        <div class="product-info">
+          <div class="product-name">Family narancslé almával</div>
+          <div class="product-price-row">
+            <div><div class="product-price">4 699 Ft</div><span class="sale-tag">-15%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card-h" onclick="openModal('family-cekla')">
+        <img class="product-img" src="https://derjuice.hu/wp-content/uploads/2023/05/der_juice_family_cekla-330x330.jpg" alt="Family cékla">
+        <div class="product-info">
+          <div class="product-name">Family cékla almával</div>
+          <div class="product-price-row">
+            <div><div class="product-price">4 299 Ft</div><span class="sale-tag">-15%</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="height:20px"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-item active">
+    <span class="nav-icon">🏠</span>
+    <span>Főoldal</span>
+  </div>
+  <div class="nav-item" onclick="showToast('Webshop megnyitva')">
+    <span class="nav-icon">🛒</span>
+    <span>Webshop</span>
+  </div>
+  <div class="nav-item" onclick="showToast('Akciók megnyitva')">
+    <span class="nav-icon">🏷️</span>
+    <span>Akciók</span>
+  </div>
+  <div class="nav-item" onclick="showToast('Blog megnyitva')">
+    <span class="nav-icon">📖</span>
+    <span>Blog</span>
+  </div>
+  <div class="nav-item" onclick="showToast('Profil megnyitva')">
+    <span class="nav-icon">👤</span>
+    <span>Profil</span>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <img class="modal-img" id="modalImg" src="" alt="">
+    <div class="modal-name" id="modalName"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-price-row">
+      <span class="modal-price" id="modalPrice"></span>
+      <span class="modal-old" id="modalOld"></span>
+      <span class="modal-sale" id="modalSale" style="display:none">Akció!</span>
+    </div>
+    <button class="btn-modal-add" id="modalAddBtn">🛒 Kosárba teszem</button>
+  </div>
+</div>
+
+<script>
+// Clock
+function updateClock(){
+  const n=new Date();
+  document.getElementById('clock').textContent=n.getHours()+':'+(n.getMinutes()<10?'0':'')+n.getMinutes();
+}
+updateClock();setInterval(updateClock,60000);
+
+// Cart
+let cartCount=0;
+function addToCart(name){
+  cartCount++;
+  document.getElementById('cartBadge').textContent=cartCount;
+  showToast('✓ '+name+' kosárba rakva!');
+}
+
+// Toast
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// Install
+function installApp(){
+  document.getElementById('installBanner').style.display='none';
+  showToast('✓ App telepítve a főképernyőre!');
+}
+
+// Products data
+const products={
+  'almale':{name:'DÉR Juice 100% almalé',desc:'Frissen, hidegen préselt, pasztőrözött derecskei almalé. 100% gyümölcstartalom, hozzáadott cukor és tartósítószer nélkül. Elérhető 0,33l és 0,75l kiszerelésben.',price:'799 Ft-tól',old:'',img:'https://derjuice.hu/wp-content/uploads/2023/06/derjuice_alma_2-330x330.jpg',sale:true},
+  'narancs':{name:'DÉR Juice narancslé almával',desc:'Selymesen lágy natúr narancslé derecskei almával. A narancs karakteres ízét a derecskei alma édessége teszi ellenállhatatlanná. 100% gyümölcstartalom.',price:'799 Ft',old:'',img:'https://derjuice.hu/wp-content/uploads/2023/05/16-330x330.jpg',sale:false},
+  'cekla':{name:'DÉR Juice cékla almával',desc:'Frissen, hidegen préselt, pasztőrözött, rostos 100% gyümölcslé. A cékla és az alma tökéletes párosítása, teli antioxidánsokkal.',price:'850 Ft-tól',old:'',img:'https://derjuice.hu/wp-content/uploads/2023/05/der_juice_cekla_2-330x330.jpg',sale:true},
+  'gyombер':{name:'DÉR Juice almalé gyömbérrel',desc:'Frissítő almalé egy kis gyömbéres csípőssel. Tökéletes reggeli ébresztő vagy délutáni frissítő. 100% természetes összetevők.',price:'799 Ft-tól',old:'',img:'https://derjuice.hu/wp-content/uploads/2023/06/DER-Juice-28-330x330.jpg',sale:true},
+  'izkavalkad':{name:'"Ízkavalkád" csomag – 12 × 0,75l',desc:'12 palack 0,75l-es DÉR Juice vegyes válogatás. Tökéletes ajándék vagy heti készlet az egész családnak. Most akciós áron!',price:'12 138 Ft',old:'14 280 Ft',img:'https://derjuice.hu/wp-content/uploads/2023/06/izkavalkad-330x330.jpg',sale:true},
+  'vitamin':{name:'"Vitamin" csomag – 12 × 0,75l',desc:'Vitaminokban gazdag gyümölcslevek összeválogatva. 12 palack 0,75l-es DÉR Juice termék kedvezményes áron.',price:'12 138 Ft',old:'14 280 Ft',img:'https://derjuice.hu/wp-content/uploads/2023/06/vitamin-330x330.jpg',sale:true},
+  'vitalitas':{name:'"Vitalitás" csomag – 15 × 0,33l',desc:'15 palack 0,33l-es DÉR Juice – tökéletes útra, irodába, edzés után. Praktikus kiszerelés, prémium minőség.',price:'11 850 Ft',old:'',img:'https://derjuice.hu/wp-content/uploads/2023/06/vitalitas-330x330.jpg',sale:false},
+  'family-alma':{name:'DÉR Juice Family 100% almalé',desc:'Nagyobb kiszerelésű derecskei almalé az egész családnak. Elérhető 3l és 5l kiszerelésben. Most 15% kedvezménnyel!',price:'3 655 Ft-tól',old:'',img:'https://derjuice.hu/wp-content/uploads/2023/05/der_juice_family_alma-330x330.jpg',sale:true},
+  'family-narancs':{name:'DÉR Juice Family narancslé almával',desc:'Nagycsaládos kiszerelés – Family narancslé almával. 100% natúr, hozzáadott cukor nélkül. Most 15% kedvezménnyel!',price:'4 699 Ft',old:'',img:'https://derjuice.hu/wp-content/uploads/2023/05/der_juice_family_narancs-330x330.jpg',sale:true},
+  'family-cekla':{name:'DÉR Juice Family cékla almával',desc:'Nagyobb kiszerelésű cékla-almalé az egész családnak. Teli antioxidánsokkal, 100% természetes. Most 15% kedvezménnyel!',price:'4 299 Ft',old:'',img:'https://derjuice.hu/wp-content/uploads/2023/05/der_juice_family_cekla-330x330.jpg',sale:true}
+};
+
+function openModal(id){
+  const p=products[id];
+  if(!p)return;
+  document.getElementById('modalImg').src=p.img;
+  document.getElementById('modalName').textContent=p.name;
+  document.getElementById('modalDesc').textContent=p.desc;
+  document.getElementById('modalPrice').textContent=p.price;
+  document.getElementById('modalOld').textContent=p.old;
+  const saleEl=document.getElementById('modalSale');
+  saleEl.style.display=p.sale?'inline-block':'none';
+  document.getElementById('modalAddBtn').onclick=()=>{addToCart(p.name);closeModal();};
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modalOverlay'))
+    document.getElementById('modalOverlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
